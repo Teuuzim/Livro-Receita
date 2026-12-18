@@ -79,3 +79,11 @@ describe('dictionary integrity', () => {
     }
   })
 })
+
+describe('over-broad words', () => {
+  it('stay as free text instead of becoming a specific product', () => {
+    for (const word of ['farinha', 'suco', 'polpa de fruta', 'massa', 'filé']) {
+      expect(findIngredient(word), word).toBeUndefined()
+    }
+  })
+})
