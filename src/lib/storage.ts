@@ -81,8 +81,15 @@ const readShoppingItem: Reader<ShoppingItem> = (value) => {
 
 const readIngredient: Reader<Ingredient> = (value) => {
   if (!isRecord(value) || typeof value.name !== 'string') return undefined
-  if (!isNumber(value.quantity) || typeof value.unit !== 'string') return undefined
-  return { name: value.name, quantity: value.quantity, unit: value.unit }
+  // A form may save a missing or empty number/unit (JSON turns NaN into null): keep it as 0 and ''.
+  const { quantity, unit } = value
+  if (quantity !== undefined && quantity !== null && typeof quantity !== 'number') return undefined
+  if (unit !== undefined && unit !== null && typeof unit !== 'string') return undefined
+  return {
+    name: value.name,
+    quantity: typeof quantity === 'number' && Number.isFinite(quantity) ? quantity : 0,
+    unit: unit ?? '',
+  }
 }
 
 const readRecipe: Reader<Recipe> = (value) => {
@@ -177,13 +184,39 @@ export function loadData(storage: ReadStorage, builtIn: Recipe[]): AppData {
   }
 
   try {
-    const data = readAppData(JSON.parse(raw))
-    if (data) return data
+    const parsed: unknown = JSON.parse(raw)
+    const whole = readAppData(parsed)
+    if (whole) return whole
+    if (isRecord(parsed) && parsed.version === 2) {
+      // Salvage: each top-level field stands on its own, a bad one falls back to its default.
+      const data = emptyData()
+      data.pantry = readArray(parsed.pantry, readPantryItem) ?? data.pantry
+      data.shopping = readArray(parsed.shopping, readShoppingItem) ?? data.shopping
+      data.userRecipes = readArray(parsed.userRecipes, readRecipe) ?? data.userRecipes
+      data.customIngredients = readArray(parsed.customIngredients, readString) ?? data.customIngredients
+      data.cooked = readCooked(parsed.cooked) ?? data.cooked
+      keepUnreadableCopy(storage, raw)
+      return data
+    }
   } catch {
     // Falls through to the unreadable case below.
   }
-  tryWrite(storage, UNREADABLE_KEY, raw)
+  keepUnreadableCopy(storage, raw)
   return emptyData()
+}
+
+/** Write-once: the first original is the one worth keeping, a later failure must not replace it. */
+function keepUnreadableCopy(storage: ReadStorage, raw: string): void {
+  if (tryRead(storage, UNREADABLE_KEY) === null) tryWrite(storage, UNREADABLE_KEY, raw)
+}
+
+/** The raw value copied aside by a failed or partial load, or null. Never throws. */
+export function readUnreadableCopy(storage: Pick<Storage, 'getItem'>): string | null {
+  return tryRead(storage, UNREADABLE_KEY)
+}
+
+export function hasUnreadableCopy(storage: Pick<Storage, 'getItem'>): boolean {
+  return readUnreadableCopy(storage) !== null
 }
 
 export function saveData(storage: Pick<Storage, 'setItem'>, data: AppData): void {

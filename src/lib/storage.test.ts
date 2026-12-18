@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import type { AppData, Recipe } from '../types'
-import { emptyData, exportData, importData, loadData, saveData } from './storage'
+import {
+  emptyData,
+  exportData,
+  hasUnreadableCopy,
+  importData,
+  loadData,
+  readUnreadableCopy,
+  saveData,
+} from './storage'
 
 const builtIn: Recipe[] = [
   {
@@ -124,6 +132,84 @@ describe('loadData', () => {
     const storage = fakeStorage({ 'livro-receita:pantry': '["ovo"]' })
     saveData(storage, sample)
     expect(loadData(storage, builtIn)).toEqual(sample)
+  })
+})
+
+describe('recovery and salvage', () => {
+  const badRecipe = { id: 'x', title: 5 }
+
+  it('keeps the first unreadable copy when a second failure happens', () => {
+    const storage = fakeStorage({ 'livro-receita:data': '{first' })
+    loadData(storage, builtIn)
+    storage.store.set('livro-receita:data', '{second')
+    loadData(storage, builtIn)
+    expect(readUnreadableCopy(storage)).toBe('{first')
+    expect(hasUnreadableCopy(storage)).toBe(true)
+  })
+
+  it('reports no copy on empty storage and never throws on a broken storage', () => {
+    expect(hasUnreadableCopy(fakeStorage())).toBe(false)
+    expect(readUnreadableCopy(fakeStorage())).toBeNull()
+    expect(hasUnreadableCopy(throwing)).toBe(false)
+    expect(readUnreadableCopy(throwing)).toBeNull()
+  })
+
+  it('keeps pantry and shopping when a user recipe is bad, and copies the raw value', () => {
+    const raw = JSON.stringify({ ...sample, userRecipes: [badRecipe] })
+    const storage = fakeStorage({ 'livro-receita:data': raw })
+    expect(loadData(storage, builtIn)).toEqual({ ...sample, userRecipes: [] })
+    expect(readUnreadableCopy(storage)).toBe(raw)
+  })
+
+  it('keeps pantry when one shopping item is bad', () => {
+    const raw = JSON.stringify({ ...sample, shopping: [sample.shopping[0], { id: 1 }] })
+    const storage = fakeStorage({ 'livro-receita:data': raw })
+    expect(loadData(storage, builtIn)).toEqual({ ...sample, shopping: [] })
+    expect(readUnreadableCopy(storage)).toBe(raw)
+  })
+
+  it('salvages the other fields when one field is missing', () => {
+    const rest = { ...sample, cooked: undefined }
+    const storage = fakeStorage({ 'livro-receita:data': JSON.stringify(rest) })
+    expect(loadData(storage, builtIn)).toEqual({ ...sample, cooked: {} })
+    expect(hasUnreadableCopy(storage)).toBe(true)
+  })
+
+  it('does not write a copy when the data is fully valid', () => {
+    const storage = fakeStorage()
+    saveData(storage, sample)
+    loadData(storage, builtIn)
+    expect(hasUnreadableCopy(storage)).toBe(false)
+  })
+
+  it('round-trips an ingredient with quantity 0 and empty unit', () => {
+    const recipe: Recipe = { ...builtIn[0], ingredients: [{ name: 'sal', quantity: 0, unit: '' }] }
+    const data = { ...sample, userRecipes: [recipe] }
+    expect(importData(exportData(data))).toEqual({ ok: true, data })
+    const storage = fakeStorage()
+    saveData(storage, data)
+    expect(loadData(storage, builtIn)).toEqual(data)
+    expect(hasUnreadableCopy(storage)).toBe(false)
+  })
+
+  it('loads an ingredient with null quantity and no unit as 0 and empty', () => {
+    const raw = JSON.stringify({
+      ...sample,
+      userRecipes: [{ ...builtIn[0], ingredients: [{ name: 'sal', quantity: null }] }],
+    })
+    const expected = { name: 'sal', quantity: 0, unit: '' }
+    const loaded = loadData(fakeStorage({ 'livro-receita:data': raw }), builtIn)
+    expect(loaded.userRecipes[0].ingredients).toEqual([expected])
+    const imported = importData(raw)
+    expect(imported.ok && imported.data.userRecipes[0].ingredients).toEqual([expected])
+  })
+
+  it('still rejects an ingredient with a wrong type', () => {
+    const raw = JSON.stringify({
+      ...sample,
+      userRecipes: [{ ...builtIn[0], ingredients: [{ name: 'sal', quantity: '2', unit: 'g' }] }],
+    })
+    expect(importData(raw).ok).toBe(false)
   })
 })
 
