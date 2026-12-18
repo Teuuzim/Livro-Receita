@@ -1,5 +1,9 @@
 # Livro de Receitas
 
+**Demo:** https://livro-receita-kappa.vercel.app
+
+![Tela do Livro de Receitas com ingredientes marcados e receitas ordenadas](docs/screenshot.jpg)
+
 Marque os ingredientes que você tem em casa, veja quais receitas dá para fazer e monte a lista de compras com o que falta.
 
 ## Funcionalidades
