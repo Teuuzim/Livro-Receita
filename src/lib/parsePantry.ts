@@ -56,6 +56,19 @@ function isNegated(words: string[]): boolean {
 }
 
 /**
+ * Splits free text into clauses on commas, semicolons, periods and newlines (but not a decimal comma or point),
+ * then on " e ". `joined` is true for a clause that came from an " e " split.
+ */
+export function splitClauses(text: string): { clause: string; joined: boolean }[] {
+  return text
+    .split(/[;\n\r]+|(?<!\d)[,.]|[,.](?!\d)/)
+    .flatMap((part) =>
+      part.split(/\s+e\s+/i).map((clause, i) => ({ clause: clause.trim(), joined: i > 0 })),
+    )
+    .filter(({ clause }) => clause)
+}
+
+/**
  * Reads free text such as "tenho arroz pronto, acabou o leite" into pantry
  * items, removals and leftovers. A later mention of an ingredient replaces an
  * earlier one, whether it is an item or a removal.
@@ -64,13 +77,7 @@ export function parsePantry(text: string): ParseResult {
   const latest = new Map<string, { removed: boolean; state: StockState }>()
   const unrecognized: ParseResult['unrecognized'] = []
 
-  // `joined` is true for a clause that came from an " e " split.
-  const clauses = text
-    .split(/[,;.\n\r]+/)
-    .flatMap((part) =>
-      part.split(/\s+e\s+/i).map((clause, i) => ({ clause: clause.trim(), joined: i > 0 })),
-    )
-    .filter(({ clause }) => clause)
+  const clauses = splitClauses(text)
 
   let previousNegated = false
   for (const { clause, joined } of clauses) {
