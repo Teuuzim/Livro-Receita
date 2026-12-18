@@ -24,5 +24,7 @@ export function useStoredList(key: string) {
   const toggle = (item: string) =>
     setList((current) => (current.includes(item) ? current.filter((i) => i !== item) : [...current, item]))
 
-  return [list, toggle] as const
+  const clear = () => setList([])
+
+  return [list, toggle, clear] as const
 }
