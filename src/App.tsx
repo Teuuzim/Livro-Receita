@@ -14,7 +14,10 @@ export default function App() {
   const [have, toggleHave, clearHave] = useStoredList('livro-receita:pantry')
   const [selected, toggleSelected, clearSelected] = useStoredList('livro-receita:list')
 
-  const matches = matchRecipes(recipes, have)
+  const matches = matchRecipes(
+    recipes,
+    have.map((name) => ({ name, state: 'ok' as const })),
+  )
   const chosen = recipes.filter((r) => selected.includes(r.id))
   const shopping = buildShoppingList(chosen, have)
 
