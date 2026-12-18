@@ -22,3 +22,8 @@ export type Section =
   | 'outros'
 
 export type StockState = 'ok' | 'pronto' | 'geladeira' | 'congelado' | 'pouco'
+
+export interface PantryItem {
+  name: string
+  state: StockState
+}
