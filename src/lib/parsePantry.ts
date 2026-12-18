@@ -18,6 +18,8 @@ const STOP_WORDS = new Set([
 
 const REMOVAL_WORDS = new Set(['acabou', 'acabaram', 'sem', 'falta'])
 const HAVE_VERBS = new Set(['tem', 'temos', 'tenho', 'ha'])
+/** Verbs that start a new statement, so "e" does not continue a negation. */
+const OWN_VERBS = new Set(['tem', 'tenho', 'temos', 'tinha', 'tinhamos', 'ha'])
 const LOW_WORDS = new Set(['pouco', 'pouca', 'alguns', 'algumas', 'restinho'])
 
 function stateOf(word: string): StockState | undefined {
@@ -62,16 +64,23 @@ export function parsePantry(text: string): ParseResult {
   const latest = new Map<string, { removed: boolean; state: StockState }>()
   const unrecognized: ParseResult['unrecognized'] = []
 
+  // `joined` is true for a clause that came from an " e " split.
   const clauses = text
     .split(/[,;.\n\r]+/)
-    .flatMap((part) => part.split(/\s+e\s+/i))
-    .map((clause) => clause.trim())
-    .filter(Boolean)
+    .flatMap((part) =>
+      part.split(/\s+e\s+/i).map((clause, i) => ({ clause: clause.trim(), joined: i > 0 })),
+    )
+    .filter(({ clause }) => clause)
 
-  for (const clause of clauses) {
+  let previousNegated = false
+  for (const { clause, joined } of clauses) {
     const original = clause.split(/\s+/)
     const words = original.map(normalize)
-    const removed = isNegated(words)
+    // "acabou o leite e o ovo": the second part has no verb, so it is negated too.
+    const continues: boolean =
+      joined && previousNegated && !words.some((w) => OWN_VERBS.has(w) || stateOf(w))
+    const removed: boolean = isNegated(words) || continues
+    previousNegated = removed
     const names = findNames(words)
 
     if (names.length > 0) {

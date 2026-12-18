@@ -73,7 +73,7 @@ describe('parsePantry', () => {
     expect(parsePantry('sem leite').removed).toEqual(['leite'])
   })
 
-  it('reads the freezer and "uma pouca de" a multi-word ingredient', () => {
+  it('reads the freezer state and a multi-word ingredient after "a little of"', () => {
     expect(parsePantry('frango no freezer').items).toEqual([{ name: 'frango', state: 'congelado' }])
     expect(parsePantry('uma pouca de farinha de trigo').items).toEqual([
       { name: 'farinha de trigo', state: 'pouco' },
@@ -102,5 +102,34 @@ describe('parsePantry', () => {
     expect(parsePantry('tem farinha').unrecognized).toEqual([
       { text: 'farinha', asIngredient: true },
     ])
+  })
+
+  describe('negation across " e "', () => {
+    const names = (r: ReturnType<typeof parsePantry>) => r.items.map((i) => i.name)
+
+    it('carries a removal to the next part without its own verb', () => {
+      for (const text of ['acabou o leite e o ovo', 'acabaram o leite e os ovos']) {
+        const r = parsePantry(text)
+        expect(r.removed).toEqual(['leite', 'ovo'])
+        expect(r.items).toEqual([])
+      }
+    })
+
+    it('does not carry it to a part with its own verb', () => {
+      const r = parsePantry('acabou o leite e tem ovo')
+      expect(r.removed).toEqual(['leite'])
+      expect(r.items).toEqual([{ name: 'ovo', state: 'ok' }])
+    })
+
+    it('does not carry it across a comma', () => {
+      const r = parsePantry('acabou o leite, o ovo')
+      expect(r.removed).toEqual(['leite'])
+      expect(names(r)).toEqual(['ovo'])
+    })
+
+    it('carries "sem" and keeps plain lists as items', () => {
+      expect(parsePantry('sem cebola e alho').removed).toEqual(['cebola', 'alho'])
+      expect(names(parsePantry('tem bacon e ovo'))).toEqual(['bacon', 'ovo'])
+    })
   })
 })
