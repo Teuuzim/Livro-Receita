@@ -12,3 +12,13 @@ export interface Recipe {
   ingredients: Ingredient[]
   steps: string[]
 }
+
+export type Section =
+  | 'hortifruti'
+  | 'acougue'
+  | 'laticinios'
+  | 'mercearia'
+  | 'limpeza'
+  | 'outros'
+
+export type StockState = 'ok' | 'pronto' | 'geladeira' | 'congelado' | 'pouco'
