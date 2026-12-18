@@ -36,3 +36,14 @@ export interface ShoppingItem {
   section: Section
   done: boolean
 }
+
+/** Everything the app keeps on the phone, stored under one versioned key. */
+export interface AppData {
+  version: 2
+  pantry: PantryItem[]
+  shopping: ShoppingItem[]
+  userRecipes: Recipe[]
+  customIngredients: string[]
+  /** Recipe id to the ISO date it was last cooked. */
+  cooked: Record<string, string>
+}
