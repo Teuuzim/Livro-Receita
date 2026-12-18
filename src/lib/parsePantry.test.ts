@@ -132,4 +132,8 @@ describe('parsePantry', () => {
       expect(names(parsePantry('tem bacon e ovo'))).toEqual(['bacon', 'ovo'])
     })
   })
+
+  it('does not split a decimal comma', () => {
+    expect(parsePantry('tenho 1,5 kg de arroz').items).toEqual([{ name: 'arroz', state: 'ok' }])
+  })
 })

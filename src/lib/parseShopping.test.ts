@@ -92,4 +92,25 @@ describe('parseShopping', () => {
       { name: 'frango', quantity: 2, unit: 'kg', section: 'acougue' },
     ])
   })
+
+  it('reads long unit names', () => {
+    expect(parseShopping('1 litro de leite')).toEqual([
+      { name: 'leite', quantity: 1, unit: 'l', section: 'laticinios' },
+    ])
+    expect(parseShopping('2 kg de frango e 1 litro de leite')).toEqual([
+      { name: 'frango', quantity: 2, unit: 'kg', section: 'acougue' },
+      { name: 'leite', quantity: 1, unit: 'l', section: 'laticinios' },
+    ])
+    expect(parseShopping('500 gramas de carne moída')).toEqual([
+      { name: 'carne moída', quantity: 500, unit: 'g', section: 'acougue' },
+    ])
+  })
+
+  it('reads a thousands separator but keeps decimals', () => {
+    expect(parseShopping('1.000 g de farinha')).toEqual([
+      { name: 'farinha', quantity: 1000, unit: 'g', section: 'outros' },
+    ])
+    expect(parseShopping('1.5 kg de frango')[0].quantity).toBe(1.5)
+    expect(parseShopping('2,5 kg de frango')[0].quantity).toBe(2.5)
+  })
 })

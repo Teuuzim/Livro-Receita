@@ -16,13 +16,17 @@ const NUMBER_WORDS: Record<string, number> = {
 
 /** Normalized spelling (with plurals) to the unit stored in the item. */
 const UNITS: Record<string, string> = {
-  kg: 'kg', kgs: 'kg', g: 'g', l: 'l', ml: 'ml', un: 'un', uns: 'un',
+  kg: 'kg', kgs: 'kg', quilo: 'kg', quilos: 'kg', quilograma: 'kg', quilogramas: 'kg',
+  g: 'g', grama: 'g', gramas: 'g', l: 'l', litro: 'l', litros: 'l',
+  ml: 'ml', mililitro: 'ml', mililitros: 'ml',
+  un: 'un', uns: 'un', unidade: 'un', unidades: 'un',
   pacote: 'pacote', pacotes: 'pacote', caixa: 'caixa', caixas: 'caixa',
   lata: 'lata', latas: 'lata', saco: 'saco', sacos: 'saco',
   maco: 'maço', macos: 'maço', duzia: 'duzia', duzias: 'duzia',
 }
 
 const LINKS = new Set(['de', 'do', 'da', 'dos', 'das'])
+const THOUSANDS = /^\d{1,3}(\.\d{3})+$/
 const NUMBER = /^(\d+(?:[.,]\d+)?)([a-z]*)$/
 
 function toItem(text: string, quantity?: number, unit?: string): ParsedShoppingItem {
@@ -45,7 +49,10 @@ function parseClause(clause: string): ParsedShoppingItem {
 
   const glued = NUMBER.exec(keys[0])
   if (glued && (glued[2] === '' || UNITS[glued[2]])) {
-    quantity = Number(glued[1].replace(',', '.'))
+    // "1.000" is a Brazilian thousands separator; "1.5" and "2,5" are decimals.
+    quantity = Number(
+      THOUSANDS.test(glued[1]) ? glued[1].replace(/\./g, '') : glued[1].replace(',', '.'),
+    )
     if (glued[2]) unit = UNITS[glued[2]]
     i = 1
   } else if (keys[0] in NUMBER_WORDS) {
