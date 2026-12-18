@@ -1,0 +1,441 @@
+[
+  {
+    "id": "feijoada",
+    "title": "Feijoada",
+    "minutes": 180,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "feijão preto",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "linguiça",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "bacon",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "carne seca",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "cebola",
+        "quantity": 1,
+        "unit": "un"
+      },
+      {
+        "name": "alho",
+        "quantity": 4,
+        "unit": "dente"
+      },
+      {
+        "name": "louro",
+        "quantity": 2,
+        "unit": "folha"
+      },
+      {
+        "name": "sal",
+        "quantity": 1,
+        "unit": "colher"
+      }
+    ],
+    "steps": [
+      "Dessalgue a carne seca de um dia para o outro, trocando a água.",
+      "Cozinhe o feijão com o louro e a carne seca até começar a amaciar.",
+      "Frite o bacon e a linguiça, refogue a cebola e o alho na mesma panela.",
+      "Junte tudo ao feijão, ajuste o sal e cozinhe até o caldo engrossar."
+    ]
+  },
+  {
+    "id": "arroz",
+    "title": "Arroz soltinho",
+    "minutes": 25,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "arroz",
+        "quantity": 2,
+        "unit": "xícara"
+      },
+      {
+        "name": "alho",
+        "quantity": 2,
+        "unit": "dente"
+      },
+      {
+        "name": "óleo",
+        "quantity": 1,
+        "unit": "colher"
+      },
+      {
+        "name": "sal",
+        "quantity": 1,
+        "unit": "colher"
+      }
+    ],
+    "steps": [
+      "Refogue o alho no óleo.",
+      "Junte o arroz e refogue por 1 minuto.",
+      "Acrescente 4 xícaras de água quente e o sal; cozinhe tampado em fogo baixo até secar."
+    ]
+  },
+  {
+    "id": "omelete",
+    "title": "Omelete de queijo",
+    "minutes": 10,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "ovo",
+        "quantity": 3,
+        "unit": "un"
+      },
+      {
+        "name": "queijo",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "manteiga",
+        "quantity": 1,
+        "unit": "colher"
+      },
+      {
+        "name": "sal",
+        "quantity": 1,
+        "unit": "pitada"
+      }
+    ],
+    "steps": [
+      "Bata os ovos com o sal.",
+      "Derreta a manteiga e despeje os ovos.",
+      "Coloque o queijo, dobre e sirva."
+    ]
+  },
+  {
+    "id": "brigadeiro",
+    "title": "Brigadeiro",
+    "minutes": 20,
+    "servings": 20,
+    "ingredients": [
+      {
+        "name": "leite condensado",
+        "quantity": 1,
+        "unit": "lata"
+      },
+      {
+        "name": "chocolate em pó",
+        "quantity": 4,
+        "unit": "colher"
+      },
+      {
+        "name": "manteiga",
+        "quantity": 1,
+        "unit": "colher"
+      }
+    ],
+    "steps": [
+      "Misture tudo na panela.",
+      "Mexa em fogo baixo até desgrudar do fundo.",
+      "Deixe esfriar e enrole."
+    ]
+  },
+  {
+    "id": "pao-de-queijo",
+    "title": "Pão de queijo",
+    "minutes": 45,
+    "servings": 20,
+    "ingredients": [
+      {
+        "name": "polvilho",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "queijo",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "ovo",
+        "quantity": 2,
+        "unit": "un"
+      },
+      {
+        "name": "leite",
+        "quantity": 250,
+        "unit": "ml"
+      },
+      {
+        "name": "óleo",
+        "quantity": 100,
+        "unit": "ml"
+      },
+      {
+        "name": "sal",
+        "quantity": 1,
+        "unit": "colher"
+      }
+    ],
+    "steps": [
+      "Ferva o leite com o óleo e o sal e escalde o polvilho.",
+      "Espere amornar e misture os ovos e o queijo.",
+      "Enrole e asse a 200 °C até dourar."
+    ]
+  },
+  {
+    "id": "bolo-de-cenoura",
+    "title": "Bolo de cenoura",
+    "minutes": 60,
+    "servings": 10,
+    "ingredients": [
+      {
+        "name": "cenoura",
+        "quantity": 3,
+        "unit": "un"
+      },
+      {
+        "name": "ovo",
+        "quantity": 3,
+        "unit": "un"
+      },
+      {
+        "name": "óleo",
+        "quantity": 200,
+        "unit": "ml"
+      },
+      {
+        "name": "açúcar",
+        "quantity": 2,
+        "unit": "xícara"
+      },
+      {
+        "name": "farinha de trigo",
+        "quantity": 2,
+        "unit": "xícara"
+      },
+      {
+        "name": "fermento",
+        "quantity": 1,
+        "unit": "colher"
+      }
+    ],
+    "steps": [
+      "Bata a cenoura, os ovos e o óleo no liquidificador.",
+      "Misture o açúcar e a farinha, depois o fermento.",
+      "Asse a 180 °C por cerca de 40 minutos."
+    ]
+  },
+  {
+    "id": "farofa",
+    "title": "Farofa de bacon",
+    "minutes": 15,
+    "servings": 6,
+    "ingredients": [
+      {
+        "name": "farinha de mandioca",
+        "quantity": 2,
+        "unit": "xícara"
+      },
+      {
+        "name": "bacon",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "cebola",
+        "quantity": 1,
+        "unit": "un"
+      },
+      {
+        "name": "manteiga",
+        "quantity": 2,
+        "unit": "colher"
+      }
+    ],
+    "steps": [
+      "Frite o bacon.",
+      "Refogue a cebola com a manteiga.",
+      "Junte a farinha e mexa até dourar."
+    ]
+  },
+  {
+    "id": "vinagrete",
+    "title": "Vinagrete",
+    "minutes": 10,
+    "servings": 6,
+    "ingredients": [
+      {
+        "name": "tomate",
+        "quantity": 3,
+        "unit": "un"
+      },
+      {
+        "name": "cebola",
+        "quantity": 1,
+        "unit": "un"
+      },
+      {
+        "name": "vinagre",
+        "quantity": 3,
+        "unit": "colher"
+      },
+      {
+        "name": "azeite",
+        "quantity": 2,
+        "unit": "colher"
+      },
+      {
+        "name": "sal",
+        "quantity": 1,
+        "unit": "colher"
+      }
+    ],
+    "steps": [
+      "Pique o tomate e a cebola bem pequenos.",
+      "Tempere com vinagre, azeite e sal."
+    ]
+  },
+  {
+    "id": "frango",
+    "title": "Frango refogado",
+    "minutes": 40,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "frango",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "cebola",
+        "quantity": 1,
+        "unit": "un"
+      },
+      {
+        "name": "alho",
+        "quantity": 3,
+        "unit": "dente"
+      },
+      {
+        "name": "tomate",
+        "quantity": 2,
+        "unit": "un"
+      },
+      {
+        "name": "óleo",
+        "quantity": 1,
+        "unit": "colher"
+      },
+      {
+        "name": "sal",
+        "quantity": 1,
+        "unit": "colher"
+      }
+    ],
+    "steps": [
+      "Doure o frango no óleo.",
+      "Junte cebola, alho e tomate.",
+      "Tampe e cozinhe até ficar macio."
+    ]
+  },
+  {
+    "id": "panqueca",
+    "title": "Panqueca",
+    "minutes": 25,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "farinha de trigo",
+        "quantity": 1,
+        "unit": "xícara"
+      },
+      {
+        "name": "ovo",
+        "quantity": 1,
+        "unit": "un"
+      },
+      {
+        "name": "leite",
+        "quantity": 250,
+        "unit": "ml"
+      },
+      {
+        "name": "óleo",
+        "quantity": 1,
+        "unit": "colher"
+      },
+      {
+        "name": "sal",
+        "quantity": 1,
+        "unit": "pitada"
+      }
+    ],
+    "steps": [
+      "Bata tudo no liquidificador.",
+      "Despeje uma concha na frigideira untada.",
+      "Vire quando as bordas soltarem."
+    ]
+  },
+  {
+    "id": "vitamina",
+    "title": "Vitamina de banana",
+    "minutes": 5,
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "banana",
+        "quantity": 2,
+        "unit": "un"
+      },
+      {
+        "name": "leite",
+        "quantity": 400,
+        "unit": "ml"
+      },
+      {
+        "name": "açúcar",
+        "quantity": 1,
+        "unit": "colher"
+      }
+    ],
+    "steps": [
+      "Bata tudo no liquidificador.",
+      "Sirva gelada."
+    ]
+  },
+  {
+    "id": "mousse",
+    "title": "Mousse de maracujá",
+    "minutes": 15,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "leite condensado",
+        "quantity": 1,
+        "unit": "lata"
+      },
+      {
+        "name": "creme de leite",
+        "quantity": 1,
+        "unit": "lata"
+      },
+      {
+        "name": "suco de maracujá",
+        "quantity": 200,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Bata tudo no liquidificador por 3 minutos.",
+      "Leve à geladeira por 3 horas."
+    ]
+  }
+]
