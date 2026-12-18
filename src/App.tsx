@@ -11,8 +11,8 @@ const allIngredients = [...new Set(recipes.flatMap((r) => r.ingredients.map((i) 
 )
 
 export default function App() {
-  const [have, toggleHave] = useStoredList('livro-receita:pantry')
-  const [selected, toggleSelected] = useStoredList('livro-receita:list')
+  const [have, toggleHave, clearHave] = useStoredList('livro-receita:pantry')
+  const [selected, toggleSelected, clearSelected] = useStoredList('livro-receita:list')
 
   const matches = matchRecipes(recipes, have)
   const chosen = recipes.filter((r) => selected.includes(r.id))
@@ -38,6 +38,11 @@ export default function App() {
             </label>
           ))}
         </div>
+        {have.length > 0 && (
+          <button type="button" className="btn mt-3" onClick={clearHave}>
+            Limpar ingredientes ({have.length})
+          </button>
+        )}
       </fieldset>
 
       <section aria-labelledby="recipes-title">
@@ -67,6 +72,9 @@ export default function App() {
         ) : (
           <>
             <p className="mt-2 text-sm">Para: {chosen.map((r) => r.title).join(', ')}</p>
+            <button type="button" className="btn mt-2" onClick={clearSelected}>
+              Esvaziar lista
+            </button>
             {shopping.length === 0 ? (
               <p className="mt-2">Você já tem tudo.</p>
             ) : (
