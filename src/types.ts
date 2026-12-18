@@ -27,3 +27,12 @@ export interface PantryItem {
   name: string
   state: StockState
 }
+
+export interface ShoppingItem {
+  id: string
+  name: string
+  quantity?: number
+  unit?: string
+  section: Section
+  done: boolean
+}
