@@ -52,6 +52,9 @@ export default function App() {
         <h2 id="recipes-title" className="mb-3 text-xl font-semibold">
           Receitas ({matches.length})
         </h2>
+        <p role="status" className="sr-only">
+          {matches.length === 1 ? '1 receita encontrada' : `${matches.length} receitas encontradas`}
+        </p>
         {matches.length === 0 && <p>Nenhuma receita usa esses ingredientes.</p>}
         <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {matches.map((match) => (
